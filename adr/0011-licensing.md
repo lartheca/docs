@@ -1,6 +1,6 @@
 # ADR-0011: Licensing of server and client
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-30
 
 ## Context
@@ -26,13 +26,13 @@ Current licenses:
 | **B. Keep GPL-3.0 + CLA** | The project can publish; forks cannot | Strong | Every contributor signs a CLA |
 | **C. GPL-3.0 + App Store exception** | Compatible | Strong | None, but every contributor must agree to the exception |
 
-## Recommended decision
+## Decision
 
-**Option A: relicense the client under MPL-2.0** before the first external contribution. It is store-compatible, keeps modified files open, requires no CLA, and is already used by media projects for this reason. The server stays AGPL-3.0.
+**Option A: the client is relicensed under MPL-2.0**, before any external contribution. It is store-compatible, keeps modified files open, requires no CLA, and is already used by media projects for this reason. The server stays AGPL-3.0.
 
 ## Consequences
 
-- To be applied in `client/LICENSE` and in this documentation once accepted.
+- `client/LICENSE` now contains the MPL-2.0 text.
 - The change is only free now: no external contributor has yet submitted code under GPL-3.0.
 
 *This ADR is a technical analysis, not legal advice.*

@@ -16,7 +16,7 @@ An ADR records one structural decision: its context, the decision itself, and it
 | [0008](0008-tvos-native-swift-app.md) | Dedicated native Swift app for tvOS | Accepted |
 | [0009](0009-books-lazylibrarian.md) | LazyLibrarian instead of Readarr for books and audiobooks | Accepted |
 | [0010](0010-privacy-byok.md) | No telemetry, bring your own keys | Accepted |
-| [0011](0011-licensing.md) | Licensing of server and client | **Proposed** |
+| [0011](0011-licensing.md) | Licensing of server and client: AGPL-3.0 server, MPL-2.0 client | Accepted |
 | [0012](0012-mcp-and-optional-ai.md) | MCP gateway and optional AI | Accepted |
 
 New ADR: copy [template.md](template.md) and take the next number.

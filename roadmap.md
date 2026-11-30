@@ -9,7 +9,7 @@ Lartheca ships a genuinely usable video product first, then widens its scope. Th
 - [x] Vision, architecture and decision records
 - [ ] Repository settings, branch protection, security policy
 - [ ] CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue and PR templates
-- [ ] Client license decision applied and CLA set up (ADR-0011)
+- [x] Client license decided: MPL-2.0 (ADR-0011)
 - [ ] V1 business rules: users, libraries, media, permissions, requests
 - [ ] SQLite data model covering all five universes
 - [ ] OpenAPI and Protobuf contracts

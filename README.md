@@ -20,7 +20,7 @@ Lartheca is a self-hosted, open-source and sovereign media platform: one server,
 | Repository | Content | License |
 |---|---|---|
 | [`server`](https://github.com/lartheca/server) | Go core, Rust media engine, Docker image | AGPL-3.0 |
-| [`client`](https://github.com/lartheca/client) | Flutter apps and native integrations | See [ADR-0011](adr/0011-licensing.md) |
+| [`client`](https://github.com/lartheca/client) | Flutter apps and native integrations | MPL-2.0 ([ADR-0011](adr/0011-licensing.md)) |
 | [`docs`](https://github.com/lartheca/docs) | This documentation | CC BY 4.0 |
 | [`.github`](https://github.com/lartheca/.github) | Organization profile and community files | MIT |
 
