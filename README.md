@@ -14,6 +14,8 @@ Lartheca is a self-hosted, open-source and sovereign media platform: one server,
 | [Architecture](architecture.md) | Server (Go + Rust), clients (Flutter + native), data, deployment |
 | [Roadmap](roadmap.md) | V0, V1, V1.1 and V2+ scope |
 | [Architecture Decision Records](adr/README.md) | Every structural decision, its context and its consequences |
+| [Designs](design/) | Detailed designs approved for implementation |
+| [Network calls](network-calls.md) | Every outbound connection the server and apps can make |
 
 ## Repositories
 
