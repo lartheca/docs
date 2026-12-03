@@ -8,7 +8,7 @@
 │  Flutter (Dart): Android · iOS · Windows · macOS · Linux     │
 │  Swift: tvOS  ·  Native modules via platform channels        │
 └───────────────┬──────────────────────────────────────────────┘
-                │ REST (OpenAPI) · WebSocket · HTTP Range / HLS
+                │ iroh (QUIC): REST (OpenAPI) · WebSocket · HTTP Range / HLS
 ┌───────────────▼──────────────────────────────────────────────┐
 │ Lartheca server — one Docker image, supervised by s6-overlay │
 │                                                              │
@@ -17,7 +17,7 @@
 │  │ business core & API  │                     │media      │  │
 │  └─────┬────────────────┘                     │engine     │  │
 │        │                                      └─────┬─────┘  │
-│   SQLite (WAL)                                FFmpeg/FFprobe │
+│   SQLite (WAL) or PostgreSQL                  FFmpeg/FFprobe │
 └────────┼─────────────────────────────────────────────┼───────┘
          │ /config                                 /media │
          ▼                                               ▼
@@ -33,17 +33,18 @@ The server is split into two processes with strict responsibilities. They live i
 
 Go owns every business decision and all persistent data.
 
-- Authentication: JWT and sessions, Argon2id password hashing.
+- Access: approved devices, accounts (e-mail and password) and Netflix-style profiles with optional PINs; Argon2id for passwords and PINs; opaque device sessions ([ADR-0014](adr/0014-iroh-device-access.md)).
 - Accounts, roles and permissions, shared by all five universes.
 - Encrypted API key vault (AES-256-GCM).
-- SQLite in WAL mode, versioned migrations ([ADR-0006](adr/0006-sqlite-wal.md)).
+- SQLite in WAL mode by default, PostgreSQL as an option, versioned migrations ([ADR-0006](adr/0006-sqlite-wal.md), [ADR-0013](adr/0013-optional-postgresql.md)).
 - Library management and indexing; file watching with `fsnotify` plus periodic reconciliation to catch missed events.
 - *arr and metadata provider integrations.
 - Public REST API, described by OpenAPI ([ADR-0005](adr/0005-contract-first-apis.md)).
 - WebSocket events (requests, queues, library changes).
 - Issuing and renewing streaming tokens.
 - Playback history and progress sync.
-- Invitations (V2+) and the MCP gateway (V2+).
+- Invitation links and QR codes (V1), the MCP gateway (V2+).
+- Admin command line (`lartheca admin …`), also the recovery path. There is no web interface.
 
 ### `stream-rust` — media engine
 
@@ -54,9 +55,10 @@ Rust owns everything that touches media bytes.
 - FFmpeg orchestration and on-the-fly HLS transcoding.
 - Hardware acceleration (VAAPI, QSV, NVENC, VideoToolbox where available).
 - Transcoding can be disabled entirely by the administrator, so clients decode locally.
-- Future iroh / QUIC transport (V1.1).
+- The iroh endpoint: the server's entry point. It serves media bytes and forwards API requests to `server-go` with the device's NodeID ([ADR-0014](adr/0014-iroh-device-access.md)).
+- Builds iroh tickets for `server-go` and the admin command line.
 
-`stream-rust` makes no authorization decisions. Every request it serves carries a streaming token that `server-go` issued and that `stream-rust` validates.
+`stream-rust` makes no authorization decisions. Every media request it serves carries a streaming token that `server-go` issued and that `stream-rust` validates; every API request it forwards is decided by `server-go`.
 
 ### Internal communication
 
@@ -82,7 +84,7 @@ Flutter covers Android, iOS, Windows, macOS and Linux from one Dart codebase ([A
 | OpenAPI generator | API client generated from the server contract |
 | media_kit | Video playback (libmpv) |
 | Platform channels | Native code: biometrics, keychain, AirPlay, Picture-in-Picture, background downloads |
-| flutter_rust_bridge | Shared Rust code on clients (iroh, later) |
+| flutter_rust_bridge | Shared Rust client core: iroh, tickets, HTTP over iroh (also used by the tvOS app through UniFFI) |
 
 Native code lives in clearly separated modules with documented channel interfaces, so a contributor who only knows Dart can work on the whole client experience without touching Swift or Kotlin.
 
@@ -92,13 +94,15 @@ tvOS is served by a dedicated Swift app using AVPlayer, consuming the same API (
 
 | Path | Content |
 |---|---|
-| `/config` | SQLite database, encrypted key vault, logs, transcode cache settings |
+| `/config` | SQLite database (unless PostgreSQL is configured), server iroh key, encrypted key vault, logs, transcode cache settings |
 | `/media` | User libraries, read-only by default |
 | `/transcode` | Optional temporary volume (tmpfs recommended) |
 
 ## Security model
 
-- Passwords: Argon2id. Tokens: short-lived access JWT plus refresh tokens.
+- Only approved devices reach the server: iroh authenticates every device by its key, and `server-go` checks its approval on every request ([ADR-0014](adr/0014-iroh-device-access.md)).
+- Passwords and PINs: Argon2id. Sessions: opaque tokens bound to a device, stored hashed, revocable at once.
+- Outbound connections are all listed in [network calls](network-calls.md); iroh relays default to n0's and can be self-hosted or turned off.
 - Streaming tokens are scoped to one media item and one session, and renewed during long playback.
 - *arr and metadata API keys never leave the server.
 - Adult libraries are excluded at query level for unauthorized users, not just hidden in the UI.
