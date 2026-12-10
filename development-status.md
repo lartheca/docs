@@ -53,3 +53,9 @@ Argon2id and the full local Go test suite passed at 37094d6. New HTTP device reg
 ### Bootstrap milestone (2026-12-10)
 
 Full local Go tests and go vet passed at server commit 78b0752, including the HTTP login/logout integration test. First administrator bootstrap is implemented on auth/3-store: startup rotates a 24-hour one-time token and calls the engine MakeTicket RPC; POST /api/v1/setup creates the administrator, profile and approved device in one transaction. Dual-dialect tests for rotation, rollback, replay and concurrent setup have been authored but not yet run. The setup ticket is intentionally visible in local container logs; do not share those logs without redacting the ticket. Native client pairing and actual direct/relayed connections remain unverified. Profile unlocks, admin API, account-level throttling, recovery CLI and strict hybrid key exchange remain release blockers.
+
+### Profile and device administration milestone (2026-12-10)
+
+At server commit 21149d3, local Go tests and go vet passed; Docker ARM64 rebuilt and started, SQLite persisted, and startup issued a bootstrap ticket. The actual native pairing flow remains untested. The bootstrap ticket was generated before relay discovery completed; remote reachability of that ticket requires verification. The auth branch does not yet include the separate hybrid transport changes in PR #20.
+
+Profile listing, PIN-based and PIN-free selection, 15-minute session-bound unlocks, and scoped device administration routes are now implemented on auth/3-store. Administrative routes require X-Lartheca-Profile-Unlock. An HTTP integration test covers setup, login, wrong PIN, profile unlock, device approval/revocation and logout. New tests are pending. Persistent account-level throttling, authorization race hardening, invitation/pairing tickets, recovery CLI and actual client/transport verification remain release gates.
