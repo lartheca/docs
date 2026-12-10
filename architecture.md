@@ -1,5 +1,7 @@
 # Architecture
 
+This document describes the target architecture. For implemented versus planned components see [development status](development-status.md). Current native macOS transport uses a Rust C ABI and Swift platform channel, not the proposed generated bridge/UniFFI path. HLS, playback authorization, WebSocket events and full integrations remain incomplete.
+
 ## Overview
 
 ```
@@ -22,7 +24,7 @@
          │ /config                                 /media │
          ▼                                               ▼
    *arr suite (Radarr, Sonarr, Prowlarr, Lidarr,   External metadata
-   LazyLibrarian, Whisparr) + download clients      APIs (BYOK)
+   LazyLibrarian, future adapters) + download clients      APIs (BYOK)
 ```
 
 ## Server
@@ -94,7 +96,7 @@ tvOS is served by a dedicated Swift app using AVPlayer, consuming the same API (
 
 | Path | Content |
 |---|---|
-| `/config` | SQLite database (unless PostgreSQL is configured), server iroh key, encrypted key vault, logs, transcode cache settings |
+| `/config` | SQLite database (unless PostgreSQL is configured), server iroh key, provider-vault.key (0600), logs, transcode cache settings |
 | `/media` | User libraries, read-only by default |
 | `/transcode` | Optional temporary volume (tmpfs recommended) |
 
@@ -103,9 +105,9 @@ tvOS is served by a dedicated Swift app using AVPlayer, consuming the same API (
 - Only approved devices reach the server: iroh authenticates every device by its key, and `server-go` checks its approval on every request ([ADR-0014](adr/0014-iroh-device-access.md)).
 - Passwords and PINs: Argon2id. Sessions: opaque tokens bound to a device, stored hashed, revocable at once.
 - Outbound connections are all listed in [network calls](network-calls.md); iroh relays default to n0's and can be self-hosted or turned off.
-- Streaming tokens are scoped to one media item and one session, and renewed during long playback.
-- *arr and metadata API keys never leave the server.
-- Adult libraries are excluded at query level for unauthorized users, not just hidden in the UI.
+- Target: streaming tokens scoped to one media item and one device/profile session, renewed during playback. Existing engine tokens are not yet fully device-bound.
+- Provider keys are submitted by authorized administrators over iroh, encrypted in SQL using AES-256-GCM and a persistent server key, never returned by status endpoints, and decrypted for authorized provider calls. Back up the vault key securely along with the database.
+- Target: restricted libraries excluded at query level for unauthorized users. Full media authorization is not complete; discovery denies age-restricted profiles until classification filtering exists.
 - The MCP endpoint (V2+) uses OAuth 2.1 and goes through the same permission checks as any client. Sensitive actions require explicit user confirmation ([ADR-0012](adr/0012-mcp-and-optional-ai.md)).
 
 ## Repository layout
