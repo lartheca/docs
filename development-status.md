@@ -13,7 +13,8 @@ Last reviewed: 2026-12-10. This is a development snapshot, not a release announc
 | Account/device/profile API | Draft contract in [server #18](https://github.com/lartheca/server/pull/18); no handlers yet |
 | Identity schema | Draft [server #19](https://github.com/lartheca/server/pull/19); SQLite upgrade and health verified on OrbStack, PostgreSQL validation outstanding in this snapshot |
 | Hybrid key establishment | Draft [server #20](https://github.com/lartheca/server/pull/20); AWS-LC build and startup verified on Linux arm64 under OrbStack, provider preference test passed; initial Rust suite 58/59 on OrbStack. Server-side TLS alert 120 observed for invalid ALPN, but the client timed out; revised bounded non-establishment regression test passed individually on OrbStack (server commit 4d45d10); full Rust suite passed 59/59 on OrbStack; CI Rust and contracts passed, Go failed on two stale migration assertions (fixed on schema branch in 7833234 and 9824eeb; schema PR #19 Go, Rust and contracts checks passed; Docker pending; fixes merged into transport branch at bfeb57d, transport CI pending), Docker job skipped. Actual negotiated group and strict downgrade protection remain unverified |
-| Account persistence, bootstrap, password/PIN verification, sessions, invitations | Not yet implemented |
+| Account and main profile persistence | Draft [server #21](https://github.com/lartheca/server/pull/21); atomic creation and case-insensitive lookup, dual-dialect tests authored but not yet verified |
+| Bootstrap, password/PIN verification, device/session persistence, invitations | Not yet implemented |
 | HLS, metadata integrations, media permissions and full client playback | Planned |
 
 ## Clients
@@ -26,7 +27,7 @@ The proposed [ADR-0015](https://github.com/lartheca/docs/pull/3) targets hybrid 
 
 ## Review order
 
-Server PRs are stacked: #17 → #18 → #19 → #20. Review and merge in dependency order, retargeting the next PR after each squash merge. Do not delete a base branch before its dependent PR is retargeted. Draft PRs are not release-ready.
+Server PRs #17 → #18 → #19 form the shared base. PRs #20 (transport) and #21 (account persistence) branch independently from #19. Review and merge in dependency order, retargeting the next PR after each squash merge. Do not delete a base branch before its dependent PR is retargeted. Draft PRs are not release-ready.
 
 ## Next implementation milestones
 
