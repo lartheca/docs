@@ -1,54 +1,63 @@
 # Roadmap
 
-Lartheca ships a genuinely usable video product first, then widens its scope. The **foundations** (permissions, data model, contracts, server split, supervision) are built for the full target from V1, so later phases add features without rewriting the core ([ADR-0001](adr/0001-build-for-the-target-architecture.md)).
+Updated 2026-12-10. See [development status](development-status.md) for verified evidence and PRs.
 
-## V0 — Foundations (current)
+## Release target
 
-- [x] GitHub organization and repositories
-- [x] Organization profile and licenses of public repositories
-- [x] Vision, architecture and decision records
-- [ ] Repository settings, branch protection, security policy
-- [ ] CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue and PR templates
-- [x] Client license decided: MPL-2.0 (ADR-0011)
-- [ ] V1 business rules: users, libraries, media, permissions, requests
-- [x] SQLite data model covering all five universes
-- [x] OpenAPI and Protobuf contracts
-- [ ] Project scaffolding: Go, Rust, Flutter, Swift tvOS, Docker with s6-overlay and cargo-chef
-- [x] CI: lint, tests, contract checks, multi-arch image build (amd64, arm64)
+**V1 target: 2026-12-30.** This is a maintainer objective, not a committed release date. No public V1 exists yet. The schedule is high risk; release only if the agreed gates pass.
+
+## V0 — Foundations (current development alpha)
+
+- [x] Organization, public repositories, licenses, architecture and initial ADRs.
+- [x] Go/Rust server split, Docker supervision, scanner, probe and Range engine foundations.
+- [x] SQLite and PostgreSQL schema foundations, OpenAPI/Protobuf, CI workflows.
+- [x] Native macOS pairing, bootstrap, login, profile PIN and persistent sign-in locally demonstrated.
+- [x] Server branding and encrypted TMDB/Fanart.tv credential administration locally demonstrated.
+- [ ] Merge and reconcile stacked development PRs; latest server CI is not green.
+- [ ] Complete authorization, migration, recovery and release regression checks.
 
 ## V1 — Video MVP
 
-**Included**
+The intended release remains a usable movie and series product, not just a discovery browser.
 
-- Movies and series libraries, local file detection and indexing
-- TMDB metadata (user's own key)
-- Radarr, Sonarr and Prowlarr integration: search, request, live queue status
-- Access over iroh, from anywhere (NAT, CGNAT) without port forwarding or reverse proxy; n0 relays by default, self-hostable ([ADR-0014](adr/0014-iroh-device-access.md))
-- Devices joined by ticket or QR code and approved; accounts (e-mail and password); Netflix-style profiles with age limits and PINs; permissions
-- Invitation links and QR codes, sent by the admin himself
-- Admin command line, no web interface
-- SQLite by default, PostgreSQL as an option ([ADR-0013](adr/0013-optional-postgresql.md))
-- Direct Play, HTTP Range, HLS transcoding, optional hardware acceleration, transcoding can be disabled
-- Subtitles, resume playback, progress sync
-- Offline downloads
-- First clients: one mobile and one desktop platform (Flutter), plus the tvOS Swift app as soon as the API is stable
+| Workstream | Current state | Target deliverable |
+| --- | --- | --- |
+| Access and profiles | Working local core, draft changes | Secure device approval, invites, account/profile management, expiry and recovery |
+| Libraries | Scanner/engine foundations | Authenticated library browsing, indexing, availability and permissions |
+| Discovery | TMDB implementation pending runtime validation | Popular movies/series, search, artwork, details, attribution and cache |
+| External integrations | Menus only | Radarr, Sonarr, Prowlarr with BYOK, validation, authorized requests and queue status |
+| Playback | Direct Play engine foundation | Device/profile-bound media access, native playback, Range, subtitles, resume; HLS/transcode and offline downloads remain original V1 scope, not implemented end-to-end |
+| Clients | macOS alpha verified | First desktop and mobile clients; tvOS as API stabilizes, platform claims only after tests |
+| Remote access | iroh local path demonstrated | Direct/relay compatibility, NAT/CGNAT tests, strict hybrid transport gate |
+| Operations | Docker local builds | Install, upgrade, backup/restore, recovery CLI and security docs |
 
-**Explicitly excluded**
+## Delivery milestones (proposed)
 
-- Music, reading, audiobooks, adult libraries
-- MCP
-- Web interface on the server
-- Access by HTTP clients that do not speak iroh (Infuse, Kodi)
+| Dates (2026) | Priority | Exit evidence |
+| --- | --- | --- |
+| Dec 10–14 | Stabilize access, vault, discovery and stacked PRs | Green CI, SQLite/PostgreSQL parity, profile and credential regression, macOS discovery |
+| Dec 15–19 | Authenticated libraries, playback, Radarr/Sonarr and request permissions | Local media can be browsed and played; unauthorized access denied; valid integration required for requests |
+| Dec 20–24 | Native vertical slice, artwork, queue/progress, connectivity | End-to-end desktop/mobile test, direct and relay, hybrid negotiation and downgrade rejection |
+| Dec 25–27 | Installation, upgrades, recovery, backups, compatibility | Restore including vault key, security and platform regression, release documentation |
+| Dec 28–30 | Release candidate and decision | All agreed V1 gates satisfied, or explicit scope/date revision |
 
-## V1.1 — Remote access
+Dates are planning windows, not promises. Re-estimate after each verified milestone. If original scope cannot be delivered safely, the maintainer must explicitly approve any scope reduction. Label incomplete builds alpha/RC rather than claiming V1.
 
-Folded into V1: iroh is the server's entry point from the start ([ADR-0014](adr/0014-iroh-device-access.md)).
+## Release gates
 
-## V2+ — Full ecosystem
+- No failing required checks; both database dialects and Docker architectures validated.
+- End-to-end authentication, authorization, restricted-profile isolation, revocation and secure media access verified.
+- No secret exposure; restore database and keys; recovery without account lockout.
+- Working local movie/series browse and playback, provider and integration failures handled safely, request permission and deduplication enforced server-side.
+- Native platforms claimed at release actually tested; hybrid key exchange and strict fallback behavior verified as required by the security design.
+- Clear installation, upgrade and known-limitations docs.
 
-- Music (Lidarr, Last.fm)
-- Ebooks, manga, comics and audiobooks (LazyLibrarian, OpenLibrary)
-- Adult libraries (Whisparr, StashDB, TPDB)
-- Invitation web links that open the app or its store page (Universal Links / App Links)
-- MCP server and AI administration
-- Advanced native integrations, possible embedded web player
+## Product boundaries
+
+Three primary destinations: Streaming, Account Settings, Server Administration. Free-access optional providers with user-owned credentials, subject to their own terms/quotas. No mandatory subscription, central account, web administration or plain HTTP player access. Requests are unavailable unless the corresponding integration is enabled, validated and authorized.
+
+## V1.1 and later
+
+Remote access is folded into V1 (ADR-0014). Additional generalist providers and integrations, full language preferences/translations, advanced personalization, expanded platform support and playback refinements follow according to release readiness.
+
+V2+: music, reading, comics/manga, audiobooks, isolated private libraries, optional MCP and native platform features. Existing database structures are not evidence of working media universes. No additional provider is promised until official access, terms, security and implementation are verified.
