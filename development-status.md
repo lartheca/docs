@@ -63,3 +63,7 @@ Profile listing, PIN-based and PIN-free selection, 15-minute session-bound unloc
 ### Pairing and invitation milestone (2026-12-10)
 
 Local Go tests and go vet passed at 33924ed, including bootstrap, profile unlock and device administration HTTP integration. Pairing and invitation issuance and atomic redemption are implemented in PR #21; new persistence tests await execution on both dialects. Pairing defaults to 24 hours and one use, invitations to seven days and one use, with a maximum of seven days and 100 invitation uses. Native-client ticket exchange, account-level throttling, recovery CLI, concurrent authorization hardening and strict hybrid transport remain unverified or unfinished.
+
+### Native macOS validation (2026-12-10)
+
+Local Go tests and go vet passed at 2cb2a70, including pairing and invitation persistence. The maintainer has a macOS ARM64 machine available for native pairing, administrator and settings validation. The existing Flutter scaffold PR #2 still assumes direct HTTP and must be adapted to ADR-0014. A development-only Rust pairing probe was added to server PR #20 at 51b1fcd; it reads a ticket from stdin, connects over iroh with the hybrid-preferred provider, and checks health without consuming the token. Native compilation and connectivity are not yet verified. This is not a client application, and neither strict post-quantum negotiation nor secure persistent client identity is established by this probe.
