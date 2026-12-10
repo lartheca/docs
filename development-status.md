@@ -49,3 +49,7 @@ Maintainer target: a usable V1 in 20 days from 2026-12-10. This is a target, not
 - Dec 28–30: release candidate, blocker fixes and release decision. Do not waive authentication, media isolation or downgrade-protection gates to meet the date.
 
 Argon2id and the full local Go test suite passed at 37094d6. New HTTP device registration/status/login/logout handlers and bounded authentication work are implemented on auth/3-store; tests pending. Bootstrap, profile unlock, persistent/account-level throttling, and client workflows are not complete. Advanced features may need explicit scope reduction if the deadline cannot be met safely.
+
+### Bootstrap milestone (2026-12-10)
+
+Full local Go tests and go vet passed at server commit 78b0752, including the HTTP login/logout integration test. First administrator bootstrap is implemented on auth/3-store: startup rotates a 24-hour one-time token and calls the engine MakeTicket RPC; POST /api/v1/setup creates the administrator, profile and approved device in one transaction. Dual-dialect tests for rotation, rollback, replay and concurrent setup have been authored but not yet run. The setup ticket is intentionally visible in local container logs; do not share those logs without redacting the ticket. Native client pairing and actual direct/relayed connections remain unverified. Profile unlocks, admin API, account-level throttling, recovery CLI and strict hybrid key exchange remain release blockers.
