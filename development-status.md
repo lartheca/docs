@@ -37,3 +37,15 @@ Server PRs #17 → #18 → #19 form the shared base. PRs #20 (transport) and #21
 - Add end-to-end tests, then connect native clients.
 
 Update this page in the same change cycle as milestones, with links to PRs and evidence. Mark unverified claims as such; never mark a draft as released.
+
+## V1 delivery target — 2026-12-30
+
+Maintainer target: a usable V1 in 20 days from 2026-12-10. This is a target, not a release guarantee. Proposed critical path:
+
+- Dec 10–14: finish bootstrap, account/device sessions, profile unlocks and authorization; integrate stacked server changes after checks.
+- Dec 15–19: authenticated library browsing, scanning, Direct Play and progress; verify device-bound media access.
+- Dec 20–24: native client vertical slice, pairing and playback, direct and relay interoperability; verify negotiated hybrid key exchange.
+- Dec 25–27: installation, upgrades, backups, compatibility, security and cross-platform regression tests.
+- Dec 28–30: release candidate, blocker fixes and release decision. Do not waive authentication, media isolation or downgrade-protection gates to meet the date.
+
+Argon2id and the full local Go test suite passed at 37094d6. New HTTP device registration/status/login/logout handlers and bounded authentication work are implemented on auth/3-store; tests pending. Bootstrap, profile unlock, persistent/account-level throttling, and client workflows are not complete. Advanced features may need explicit scope reduction if the deadline cannot be met safely.
