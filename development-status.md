@@ -1,0 +1,38 @@
+# Development status
+
+Last reviewed: 2026-12-10. This is a development snapshot, not a release announcement. See the [server pull requests](https://github.com/lartheca/server/pulls) and [roadmap](roadmap.md) for live status.
+
+## Server
+
+| Area | Status |
+| --- | --- |
+| Go/Rust architecture, gRPC, Docker supervision | Integrated |
+| SQLite and optional PostgreSQL | Integrated |
+| Library scanner, FFprobe, Direct Play engine | Integrated foundations; not a complete user-facing playback flow |
+| iroh endpoint and API forwarding | Integrated foundations; packaging finalization in [server #17](https://github.com/lartheca/server/pull/17) |
+| Account/device/profile API | Draft contract in [server #18](https://github.com/lartheca/server/pull/18); no handlers yet |
+| Identity schema | Draft [server #19](https://github.com/lartheca/server/pull/19); SQLite upgrade and health verified on OrbStack, PostgreSQL validation outstanding in this snapshot |
+| Hybrid key establishment | Draft [server #20](https://github.com/lartheca/server/pull/20); AWS-LC build and startup verified on Linux arm64 under OrbStack, not actual negotiated group or strict downgrade protection |
+| Account persistence, bootstrap, password/PIN verification, sessions, invitations | Not yet implemented |
+| HLS, metadata integrations, media permissions and full client playback | Planned |
+
+## Clients
+
+Flutter scaffolding is under review in [client #2](https://github.com/lartheca/client/pull/2). Native iroh compatibility, particularly tvOS, remains a release gate. No usable client/server product release is claimed.
+
+## Security
+
+The proposed [ADR-0015](https://github.com/lartheca/docs/pull/3) targets hybrid post-quantum key establishment and crypto agility. Ed25519 identities are classical; database and media encryption at rest are separate concerns. A successful build or health check does not establish a cryptographic guarantee.
+
+## Review order
+
+Server PRs are stacked: #17 → #18 → #19 → #20. Review and merge in dependency order, retargeting the next PR after each squash merge. Do not delete a base branch before its dependent PR is retargeted. Draft PRs are not release-ready.
+
+## Next implementation milestones
+
+- Verify negotiated hybrid groups and classical-only peer rejection; assess relay and native client compatibility.
+- Implement account, profile, device, session and ticket persistence with SQLite and PostgreSQL parity.
+- Implement Argon2id credentials, cryptographically random tokens, atomic bootstrap and authorization.
+- Add end-to-end tests, then connect native clients.
+
+Update this page in the same change cycle as milestones, with links to PRs and evidence. Mark unverified claims as such; never mark a draft as released.
