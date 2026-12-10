@@ -12,7 +12,7 @@ Last reviewed: 2026-12-10. This is a development snapshot, not a release announc
 | iroh endpoint and API forwarding | Integrated foundations; packaging finalization in [server #17](https://github.com/lartheca/server/pull/17) |
 | Account/device/profile API | Draft contract in [server #18](https://github.com/lartheca/server/pull/18); no handlers yet |
 | Identity schema | Draft [server #19](https://github.com/lartheca/server/pull/19); SQLite upgrade and health verified on OrbStack, PostgreSQL validation outstanding in this snapshot |
-| Hybrid key establishment | Draft [server #20](https://github.com/lartheca/server/pull/20); AWS-LC build and startup verified on Linux arm64 under OrbStack, provider preference test passed; initial Rust suite 58/59 on OrbStack. Server-side TLS alert 120 observed for invalid ALPN, but the client timed out; revised bounded non-establishment regression test awaits execution. Actual negotiated group and strict downgrade protection remain unverified |
+| Hybrid key establishment | Draft [server #20](https://github.com/lartheca/server/pull/20); AWS-LC build and startup verified on Linux arm64 under OrbStack, provider preference test passed; initial Rust suite 58/59 on OrbStack. Server-side TLS alert 120 observed for invalid ALPN, but the client timed out; revised bounded non-establishment regression test passed individually on OrbStack (server commit 4d45d10); full suite rerun pending. Actual negotiated group and strict downgrade protection remain unverified |
 | Account persistence, bootstrap, password/PIN verification, sessions, invitations | Not yet implemented |
 | HLS, metadata integrations, media permissions and full client playback | Planned |
 
