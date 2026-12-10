@@ -4,13 +4,14 @@
 
 Lartheca is a self-hosted, open-source and sovereign media platform: one server, native client apps, and a single interface to drive the *arr suite.
 
-**Project status:** V0 — foundations. Server foundations are implemented; no usable product release yet. See [development status](development-status.md) for verified milestones and open work.
+**Project status (2026-12-10):** development alpha. Native macOS access, branding and credential administration have been locally demonstrated; discovery is in draft testing. No public V1 yet. Target: 2026-12-30, conditional on release gates. See [development status](development-status.md) for verified milestones and open work.
 
 ## Contents
 
 | Document | What it covers |
 |---|---|
 | [Development status](development-status.md) | Current milestones, tests, open PRs and limitations |
+| [Testing](testing.md) | Repeatable local and CI checks, safety and release gates |
 | [Contributing](CONTRIBUTING.md) | Development workflow and local testing |
 | [Vision](vision.md) | Why Lartheca exists, founding principles, the five media universes |
 | [Architecture](architecture.md) | Server (Go + Rust), clients (Flutter + native), data, deployment |
