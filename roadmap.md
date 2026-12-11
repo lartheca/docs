@@ -23,6 +23,7 @@ Lartheca ships a genuinely usable video product first, then widens its scope. Th
 - Movies and series libraries, local file detection and indexing
 - TMDB metadata (user's own key)
 - Radarr, Sonarr and Prowlarr integration: search, request, live queue status
+- Administrator-configured optional qBittorrent integration: connection tests, aggregate download progress, transfer rates and ETA; Radarr/Sonarr remain responsible for acquisition and import
 - Access over iroh, from anywhere (NAT, CGNAT) without port forwarding or reverse proxy; n0 relays by default, self-hostable ([ADR-0014](adr/0014-iroh-device-access.md))
 - Devices joined by ticket or QR code and approved; accounts (e-mail and password); Netflix-style profiles with age limits and PINs; permissions
 - Invitation links and QR codes, sent by the admin himself
