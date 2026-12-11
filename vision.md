@@ -21,7 +21,7 @@ Lartheca does not replace the *arr suite. It integrates it and drives it, so use
 | **Self-hosting** | Users run their own infrastructure. |
 | **Privacy** | No telemetry, no mandatory data collection, no hidden network calls. |
 | **Open source** | Source code is public, modifiable and auditable. |
-| **BYOK** | Users bring their own API keys (TMDB, TPDB, etc.). Lartheca ships no shared keys. |
+| **BYOK** | Users bring their own API keys for optional free-access providers, subject to terms and quotas. Lartheca ships no shared keys or mandatory paid subscriptions. |
 | **Sovereignty** | No mandatory central Lartheca server. Everything works without us. |
 | **Native apps** | Each platform gets an experience that feels at home on it. |
 | **Optional AI** | Every feature works without any AI. AI is an add-on, never a requirement. |
@@ -29,7 +29,7 @@ Lartheca does not replace the *arr suite. It integrates it and drives it, so use
 | **Simple deployment** | One Docker image for the server. |
 | **Build it right once** | Structural choices are made up front rather than deferred and rewritten later. |
 
-## The five media universes
+## The five media universes (target)
 
 | Universe | Content | Integrations | Phase |
 |---|---|---|---|
@@ -37,9 +37,11 @@ Lartheca does not replace the *arr suite. It integrates it and drives it, so use
 | **Music** | Artists, albums, tracks | Lidarr, Last.fm | V2+ |
 | **Reading** | Ebooks, PDF, EPUB, manga, comics (CBZ/CBR), page sync | LazyLibrarian, OpenLibrary | V2+ |
 | **Audiobooks** | Long-form listening, position sync | LazyLibrarian | V2+ |
-| **Adult** | Isolated libraries, invisible to unauthorized users, PIN or biometric lock | Whisparr, StashDB, TPDB | V2+ |
+| **Private / restricted** | Isolated local libraries, invisible to unauthorized users, PIN protection | Local metadata; additional providers not committed | V2+ |
 
 All universes share one foundation: authentication, permissions, search, libraries and progress sync. This foundation is designed for all five universes from V1, even though only Video ships first (see [ADR-0001](adr/0001-build-for-the-target-architecture.md)).
+
+Current implementation and release gates are tracked in [development status](development-status.md) and [roadmap](roadmap.md).
 
 ## Who it is for
 
